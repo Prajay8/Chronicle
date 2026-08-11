@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Organic and Paid Performance, Chronicle Data Analyst Exercise</title><style>
+:root{color-scheme:light;--surface-1:#fcfcfb;--plane:#f9f9f7;--ink:#0b0b0b;--ink-2:#52514e;--muted:#898781;
+--border:rgba(11,11,11,0.10);--blue:#2a78d6;--orange:#eb6834;--green:#1baf7a;--yellow:#eda100;--red:#d03b3b;--dk:#cfcdc6;}
+@media (prefers-color-scheme:dark){:root{--surface-1:#1a1a19;--plane:#0d0d0d;--ink:#fff;--ink-2:#c3c2b7;
+--muted:#898781;--border:rgba(255,255,255,0.10);--blue:#3987e5;--orange:#d95926;--green:#199e70;--yellow:#c98500;--dk:#3a3a37;}}
+*{box-sizing:border-box;} body{background:var(--plane);color:var(--ink);margin:0;
+font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;}
+.wrap{max-width:900px;margin:0 auto;padding:24px 20px 80px;}
+.slide{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:30px 32px;margin:18px 0;
+box-shadow:0 1px 2px rgba(0,0,0,0.04);}
+.kicker{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:10px;}
+h1{font-size:30px;line-height:1.15;margin:0 0 12px;letter-spacing:-.01em;}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px;letter-spacing:-.01em;}
+.lead{font-size:15.5px;color:var(--ink-2);margin:0 0 8px;} .msg{font-size:17px;font-weight:600;margin:8px 0;}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--border);color:var(--ink-2);}
+.hero{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:6px 0;} .hero .u{color:var(--orange);}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;}
+.tile{border:1px solid var(--border);border-radius:10px;padding:14px;} .tile .v{font-size:24px;font-weight:700;letter-spacing:-.02em;}
+.tile .k{font-size:12px;color:var(--ink-2);margin-top:2px;}
+.scope{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;} .can,.cant{font-size:12.5px;padding:6px 11px;border-radius:8px;border:1px solid var(--border);}
+.can{color:var(--green);} .cant{color:var(--orange);}
+.tl{display:flex;align-items:flex-end;gap:3px;height:130px;margin:10px 0 4px;}
+.tbar{flex:1;background:var(--blue);border-radius:3px 3px 0 0;min-height:2px;} .tbar.dk{background:var(--dk);}
+.tl2{display:flex;align-items:flex-end;gap:3px;height:60px;margin:2px 0;} .tl2 .tbar{background:var(--orange);}
+.axis{display:flex;gap:3px;} .axis span{flex:1;text-align:center;font-size:9px;color:var(--muted);}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);margin:6px 0;}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;}
+.cmp{display:flex;align-items:center;gap:10px;margin:8px 0;} .cmp-l{width:150px;flex:none;font-size:13px;}
+.cmp-t{flex:1;display:flex;flex-direction:column;gap:3px;}
+.cbar{height:19px;border-radius:0 4px 4px 0;color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;
+justify-content:flex-end;padding-right:7px;min-width:44px;font-variant-numeric:tabular-nums;}
+.cbar.early{background:var(--dk);color:var(--ink);} .cbar.late{background:var(--green);}
+table{width:100%;border-collapse:collapse;font-size:13px;} th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--border);}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;}
+.buckets{display:grid;grid-template-columns:1fr 1fr;gap:12px;} @media(max-width:640px){.buckets{grid-template-columns:1fr;}}
+.bk{border:1px solid var(--border);border-radius:10px;padding:14px;} .bk .t{font-weight:700;font-size:14px;margin-bottom:6px;}
+.bk ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink-2);} .bk li{margin:3px 0;}
+.fine{font-size:12px;color:var(--muted);margin-top:12px;} .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:24px;}
+.big{font-size:15px;} .big b{color:var(--ink);}
+</style></head>
+<body><div class="wrap">
+
+<section class="slide">
+  <div class="kicker">Chronicle Media, Data Analyst Exercise</div>
+  <h1>Organic and paid performance: what actually moved the channel</h1>
+  <p class="lead">15 days (07-14 to 07-28), one creator channel. Organic YouTube analytics plus paid Google Ads.
+  Every number is derived from the provided data.</p>
+  <p class="hero">The growth was <span class="u">about 92% organic</span></p>
+  <p class="lead">Playlists and Browse, not ads. Paid is a real but bounded lever.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Approach and scale</div>
+  <h2>What we measured, and what joins</h2>
+  <div class="tiles">
+    <div class="tile"><div class="v">$5,278</div><div class="k">paid spend</div></div>
+    <div class="tile"><div class="v">311k</div><div class="k">paid video views</div></div>
+    <div class="tile"><div class="v">$0.017</div><div class="k">blended cost per view</div></div>
+    <div class="tile"><div class="v">7.1M</div><div class="k">organic views</div></div>
+    <div class="tile"><div class="v">+7,740</div><div class="k">net subscribers</div></div>
+    <div class="tile"><div class="v">19%</div><div class="k">of views from ads</div></div>
+  </div>
+  <div class="scope">
+    <span class="can">Joins cleanly on the calendar date</span>
+    <span class="cant">Does not join on video: paid VID041-080 vs organic VID001-040 (zero overlap)</span>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">The natural experiment</div>
+  <h2>Paid went dark for three days, then ramped</h2>
+  <div class="legend"><span><i style="background:var(--blue)"></i>Organic views</span>
+    <span><i style="background:var(--dk)"></i>Paid dark (07-17 to 19)</span>
+    <span><i style="background:var(--orange)"></i>Paid spend</span></div>
+  <div class="tl"><div class="tbar" style="height:41.7%" title="289,673"></div><div class="tbar" style="height:55.7%" title="387,552"></div><div class="tbar" style="height:42.0%" title="292,053"></div><div class="tbar dk" style="height:30.8%" title="214,364"></div><div class="tbar dk" style="height:22.9%" title="159,500"></div><div class="tbar dk" style="height:25.1%" title="174,345"></div><div class="tbar" style="height:79.5%" title="552,533"></div><div class="tbar" style="height:86.7%" title="603,160"></div><div class="tbar" style="height:100.0%" title="695,334"></div><div class="tbar" style="height:98.7%" title="685,985"></div><div class="tbar" style="height:87.9%" title="611,504"></div><div class="tbar" style="height:89.0%" title="619,070"></div><div class="tbar" style="height:80.7%" title="561,463"></div><div class="tbar" style="height:85.0%" title="590,755"></div><div class="tbar" style="height:88.8%" title="617,226"></div></div>
+  <div class="tl2"><div class="tbar" style="height:43.0%" title="308"></div><div class="tbar" style="height:46.0%" title="330"></div><div class="tbar" style="height:17.8%" title="127"></div><div class="tbar dk" style="height:2.0%" title="4"></div><div class="tbar dk" style="height:2.0%" title="4"></div><div class="tbar dk" style="height:2.0%" title="2"></div><div class="tbar" style="height:92.1%" title="661"></div><div class="tbar" style="height:91.0%" title="652"></div><div class="tbar" style="height:100.0%" title="717"></div><div class="tbar" style="height:88.6%" title="635"></div><div class="tbar" style="height:53.0%" title="380"></div><div class="tbar" style="height:52.4%" title="376"></div><div class="tbar" style="height:56.6%" title="406"></div><div class="tbar" style="height:54.9%" title="393"></div><div class="tbar" style="height:39.8%" title="285"></div></div>
+  <div class="axis"><span>07-14</span><span>07-15</span><span>07-16</span><span>07-17</span><span>07-18</span><span>07-19</span><span>07-20</span><span>07-21</span><span>07-22</span><span>07-23</span><span>07-24</span><span>07-25</span><span>07-26</span><span>07-27</span><span>07-28</span></div>
+  <p class="fine">Organic views (top) and paid spend (bottom) by day. Spend fell to about $3/day on 07-17 to 19,
+  then ramped. Organic dipped, then surged from 07-20. That on/off/on is our quasi-holdout.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">First-party attribution, like-for-like</div>
+  <h2>Comparing two paid-ON periods isolates the real growth</h2>
+  <div class="legend"><span><i style="background:var(--dk)"></i>Early active (07-14/15)</span>
+    <span><i style="background:var(--green)"></i>Late active (07-20 to 28)</span></div>
+  <div class="cmp"><div class="cmp-l">Playlists</div><div class="cmp-t"><div class="cbar early" style="width:1.0%">1,509</div><div class="cbar late" style="width:100.0%">271,304</div></div></div><div class="cmp"><div class="cmp-l">Browse features</div><div class="cmp-t"><div class="cbar early" style="width:1.4%">3,673</div><div class="cbar late" style="width:29.6%">80,226</div></div></div><div class="cmp"><div class="cmp-l">YouTube advertising</div><div class="cmp-t"><div class="cbar early" style="width:37.8%">102,637</div><div class="cbar late" style="width:45.8%">124,279</div></div></div>
+  <p class="msg">Playlists and Browse are about 92% of the growth. Advertising is about 6%.</p>
+  <p class="fine">Mean daily views by source. Both periods had paid ON, so this removes the effect of paid simply
+  turning back on. Advertising stayed roughly flat; Playlists exploded.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">The causal read</div>
+  <h2>Paid is real but bounded; the surge is organic</h2>
+  <p class="big"><b>Supports a paid effect:</b> advertising is 13% to 32% of
+  views on active days (19% overall) and drops to 0.4% when spend stops. The on/off of
+  spend maps onto ad-driven views.</p>
+  <p class="big"><b>Weakens "paid drove growth":</b> on a like-for-like basis, advertising is only about 6% of the
+  growth while Playlists and Browse are about 92%. Watch time also rose about 6x while views only 2x, a
+  content and algorithm signature.</p>
+  <p class="big"><b>Honest verdict:</b> keep paid running efficiently, but do not credit it for the surge. A paid
+  halo into the algorithm is possible but cannot be proven with this data.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Efficiency by segment</div>
+  <h2>Where to scale and where to pause</h2>
+  <div class="tiles" style="margin-bottom:12px">
+    <div class="tile"><div class="v">$0.014</div><div class="k">Tablet CPV (best device)</div></div>
+    <div class="tile"><div class="v">$0.018</div><div class="k">Mobile CPV</div></div>
+    <div class="tile"><div class="v">$0.015</div><div class="k">YouTube-channel placements CPV</div></div>
+    <div class="tile"><div class="v">$0.094</div><div class="k">Website placements CPV (about 6x worse)</div></div>
+  </div>
+  <p class="big"><b>Scale:</b> tablet and efficient YouTube-channel placements (25% to 40% view rates).
+  <b>Pause:</b> website placements (about 1.4% view rate).
+  <b>Note:</b> about 90% of the audience is demographically "undetermined", so no demographic scaling call.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Recommendations</div>
+  <h2>Do, pause, investigate, and the data gap</h2>
+  <div class="buckets">
+    <div class="bk"><div class="t" style="color:var(--green)">Do</div><ul>
+      <li>Keep mobile plus tablet; tablet is cheapest per view</li>
+      <li>Keep efficient YouTube-channel placements</li>
+      <li>Run paid for cheap, reliable reach</li></ul></div>
+    <div class="bk"><div class="t" style="color:var(--muted)">Pause / trim</div><ul>
+      <li>Website placements (about 6x the cost per view)</li>
+      <li>Do not scale demographics (90% undetermined)</li></ul></div>
+    <div class="bk"><div class="t" style="color:var(--blue)">Investigate</div><ul>
+      <li>The Playlists spike on 07-20 (what triggered it)</li>
+      <li>Why advertising views are about 4x logged views</li></ul></div>
+    <div class="bk"><div class="t" style="color:var(--orange)">Data to request</div><ul>
+      <li>A shared video ID across systems</li>
+      <li>A holdout or geo test for true incrementality</li>
+      <li>Conversion definition; full-window breakdowns</li></ul></div>
+  </div>
+  <p class="msg" style="color:var(--blue)">Do not credit paid for the growth; credit it only for its attributable ad views.</p>
+</section>
+
+<div class="foot">Chronicle Data Analyst Exercise, one channel, 07-14 to 07-28. Derived from the provided CSVs.</div>
+</div></body></html>
